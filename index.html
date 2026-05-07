@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>Memory Toast Slide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@300;400;500;600;700;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="harness.css">
+<link rel="stylesheet" href="deck-ui.css">
+<link rel="stylesheet" href="working.css">
+<script src="deck-stage.js" defer></script>
+<script src="deck-ui.js" defer></script>
+</head>
+<body>
+<div class="wip-banner">&#x26A0; WORKING DRAFT — not for production</div>
+
+<deck-stage width="1920" height="1080">
+
+<!-- ─────────── 01 COVER ─────────── -->
+<section class="slide cover" data-label="Cover">
+  <div class="cover-center">
+    <span class="cover-badge">告別數位囤積症</span>
+    <h1 class="cover-h1">
+      記憶吐司<span class="cover-toast" aria-hidden="true">🍞</span>
+    </h1>
+    <p class="cover-tag">
+      每天早上 9:00，一片剛烤好的知識吐司送到你手上。<br>
+      不再讓好文章囤積在收藏夾裡。
+    </p>
+    <div class="cover-cta">
+      加入早餐俱樂部 <span class="cta-arrow" aria-hidden="true">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 02 ORIGIN ─────────── -->
+<section class="slide" data-label="Origin">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>01 · 起源故事</div>
+    <h1 class="slide-title">為什麼會有「記憶吐司」？</h1>
+    <div class="origin-wrap">
+      <div class="origin-quote">
+        每天滑 Threads、IG、小紅書、LINE 社群，<br>
+        看到好內容就 <em>順手收藏</em> ——<br>
+        但「然後就沒有然後了」。
+      </div>
+      <div class="origin-stack">
+        <div class="src">
+          <span class="src-logo threads" aria-hidden="true">
+            <img src="assets/threads-logo.png" alt="Threads">
+          </span>
+          Threads 深度好文
+        </div>
+        <div class="src">
+          <span class="src-logo instagram" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3.5" y="3.5" width="17" height="17" rx="4.5" stroke="#fff" stroke-width="1.7"/>
+              <circle cx="12" cy="12" r="3.8" stroke="#fff" stroke-width="1.7"/>
+              <circle cx="17.3" cy="6.7" r="1" fill="#fff"/>
+            </svg>
+          </span>
+          IG 知識懶人包
+        </div>
+        <div class="src">
+          <span class="src-logo red" aria-hidden="true">
+            <span class="logo-cn">小红书</span>
+          </span>
+          小紅書攻略
+        </div>
+        <div class="src">
+          <span class="src-logo line" aria-hidden="true">
+            <span class="line-bubble">LINE</span>
+          </span>
+          LINE 社群精華
+        </div>
+        <div class="arrow-down">↓</div>
+        <div class="dest">🗃️&nbsp;&nbsp;收藏夾墳場</div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span>Origin · Why</span>
+      <span>02 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 03 PAIN ─────────── -->
+<section class="slide alt" data-label="Pain">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>02 · 收藏夾墳場</div>
+    <h1 class="slide-title">「收藏」並不等於「記得」</h1>
+    <div class="body-text pain-lead">
+      <p><span class="stat">93%</span> 的人收藏文章後，再也沒有打開過。<br>收藏夾越來越滿，腦袋卻越來越空 —— 你是不是也這樣？</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain">
+        <div class="num">01</div>
+        <div class="t">收藏黑洞</div>
+        <div class="d">存了一堆連結，但找不到、也想不起當初為什麼存。</div>
+      </div>
+      <div class="pain">
+        <div class="num">02</div>
+        <div class="t">懶得分類</div>
+        <div class="d">Notion 開了 5 個 Database，最後又回去用備忘錄。</div>
+      </div>
+      <div class="pain">
+        <div class="num">03</div>
+        <div class="t">看了 ≠ 學會</div>
+        <div class="d">沒有後續整理與回顧，知識停留在「動作」而已。</div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span>Pain Points</span>
+      <span>03 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 04 SOLUTION ─────────── -->
+<section class="slide" data-label="Solution">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>03 · IN ACTION</div>
+    <h1 class="slide-title">從分享，到歸檔</h1>
+
+    <div class="flow-demo">
+      <!-- Step 1 — iOS share sheet -->
+      <div class="ph">
+        <div class="ph-cap">① 任何網站按「分享」 → 選「記憶吐司」</div>
+        <div class="ph-shot portrait">
+          <img src="assets/share-sheet.png" alt="iOS 分享表單，將 Threads 文章分享給記憶吐司 LINE 帳號">
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Step 2 — LINE chat -->
+      <div class="ph">
+        <div class="ph-cap">② 30 秒後，LINE 收到整理好的吐司</div>
+        <div class="ph-shot portrait">
+          <img src="assets/line-chat.jpg" alt="LINE 對話畫面，記憶吐司回傳整理好的標題、分類、摘要與學習任務">
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Step 3 — Notion database -->
+      <div class="ph wide">
+        <div class="ph-cap">③ 自動歸檔到 Notion 知識庫</div>
+        <div class="ph-shot landscape">
+          <img src="assets/notion-db.png" alt="Notion 資料庫畫面，自動歸檔的文章列表，含分類、摘要、學習任務、來源">
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <span>Real Conversation</span>
+      <span>04 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 05 WORKLOG ─────────── -->
+<section class="slide alt" data-label="Worklog">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>04 · 工作日誌</div>
+    <h1 class="slide-title">下班後推播提醒，自動整理到 Notion</h1>
+
+    <div class="flow-demo">
+      <!-- Step 1 — 18:30 push notification mock -->
+      <div class="ph">
+        <div class="ph-cap">① 每天 18:30，主動推播提醒</div>
+        <div class="ph-shot portrait notif-mock">
+          <div class="lock-time">18:30</div>
+          <div class="lock-date">星期三 · Apr 22</div>
+          <div class="notif-card">
+            <div class="notif-head">
+              <span class="notif-av">🍞</span>
+              <div class="notif-meta">
+                <div class="notif-app">記憶吐司</div>
+                <div class="notif-time">now</div>
+              </div>
+            </div>
+            <div class="notif-body">
+              <div class="notif-bold">📋 工作日誌提醒</div>
+              <div class="notif-text">今天做了什麼？隨意說就好，回覆時加上「日誌」讓我幫你整理 ✍️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Step 2 — LINE worklog conversation -->
+      <div class="ph">
+        <div class="ph-cap">② 用聊天方式講今天，AI 自動整理</div>
+        <div class="ph-shot portrait">
+          <img src="assets/line-worklog.jpg" alt="LINE 工作日誌對話：使用者口語回覆，記憶吐司整理成完成的事 / 進行中 / 待辦清單">
+        </div>
+      </div>
+
+      <div class="flow-arrow">→</div>
+
+      <!-- Step 3 — Notion worklog database -->
+      <div class="ph wide">
+        <div class="ph-cap">③ 自動寫入 Notion 工作日誌</div>
+        <div class="ph-shot landscape">
+          <img src="assets/notion-worklog.png" alt="Notion 工作日誌頁面：標題、日期、原始輸入、整理摘要、待辦清單區塊">
+        </div>
+      </div>
+    </div>
+
+    <div class="deck-footer">
+      <span>Daily Work Log</span>
+      <span>05 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 06 ARCHITECTURE ─────────── -->
+<section class="slide dark" data-label="Architecture">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>05 · ARCHITECTURE</div>
+    <h1 class="slide-title">整個系統，總共分成四層</h1>
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-tag">INPUT</div>
+        <div class="layer-num">01</div>
+        <div class="layer-name">LINE Bot</div>
+        <div class="layer-d">Webhook 接訊息<br>文字 / 圖片</div>
+      </div>
+      <div class="layer-arrow">→</div>
+      <div class="layer">
+        <div class="layer-tag">BRAIN</div>
+        <div class="layer-num">02</div>
+        <div class="layer-name">FastAPI</div>
+        <div class="layer-d">Webhook 路由<br>Session 流程分流</div>
+      </div>
+      <div class="layer-arrow">→</div>
+      <div class="layer">
+        <div class="layer-tag">AI</div>
+        <div class="layer-num">03</div>
+        <div class="layer-name">Gemini + Microlink</div>
+        <div class="layer-d">內容理解 / 視覺辨識<br>網頁元數據</div>
+      </div>
+      <div class="layer-arrow">→</div>
+      <div class="layer">
+        <div class="layer-tag">STORE</div>
+        <div class="layer-num">04</div>
+        <div class="layer-name">Notion</div>
+        <div class="layer-d">知識庫 + 工作日誌<br>兩個資料庫</div>
+      </div>
+    </div>
+    <div class="infra">
+      <span class="infra-tag">INFRA</span>
+      <span class="infra-list">Vercel Serverless · Vercel Cron · python-dotenv · Pydantic</span>
+    </div>
+    <div class="deck-footer">
+      <span>Four Layers</span>
+      <span>06 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 06 TECH CHOICES ─────────── -->
+<section class="slide" data-label="Tech Choices">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>06 · TECH CHOICES</div>
+    <h1 class="slide-title">使用到的技術棧</h1>
+    <div class="choices">
+      <div class="choice-row head">
+        <div class="c-tool">工具</div>
+        <div class="c-why">為什麼選它</div>
+        <div class="c-pain">解決的痛點</div>
+      </div>
+      <div class="choice-row">
+        <div class="c-tool">LINE Bot</div>
+        <div class="c-why">每天本來就在用，入口零成本</div>
+        <div class="c-pain">不想再開一個新 App</div>
+      </div>
+      <div class="choice-row alt-row">
+        <div class="c-tool">Gemini</div>
+        <div class="c-why">內容理解 + 影像辨識一站搞定</div>
+        <div class="c-pain">免再多串一個 OCR / Vision 服務</div>
+      </div>
+      <div class="choice-row">
+        <div class="c-tool">Microlink API</div>
+        <div class="c-why">處理 SSR / CSR + 反爬</div>
+        <div class="c-pain">Threads / X 抓不到 metadata</div>
+      </div>
+      <div class="choice-row alt-row">
+        <div class="c-tool">Notion</div>
+        <div class="c-why">已經把人生都放在這了</div>
+        <div class="c-pain">資料不想再搬家</div>
+      </div>
+      <div class="choice-row">
+        <div class="c-tool">FastAPI</div>
+        <div class="c-why">同時呼叫多個 API，秒回 LINE</div>
+        <div class="c-pain">LINE 等太久會把訊息丟掉</div>
+      </div>
+      <div class="choice-row alt-row">
+        <div class="c-tool">Vercel Cron</div>
+        <div class="c-why">Serverless 內建排程，零維運</div>
+        <div class="c-pain">不用再養一台長駐機跑 APScheduler</div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span>Why these tools</span>
+      <span>07 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 07 CHALLENGES & SOLUTIONS ─────────── -->
+<section class="slide" data-label="Challenges">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>07 · CHALLENGES &amp; SOLUTIONS</div>
+    <h1 class="slide-title">過程踩過的 4 個坑 ── 與後來的解法</h1>
+    <div class="challenges">
+      <div class="ch">
+        <div class="ch-num">01</div>
+        <div class="ch-body">
+          <div class="ch-prob">Threads / X 等社群文章抓不到內容</div>
+          <div class="ch-arrow">→</div>
+          <div class="ch-fix">改用 <strong>Microlink API</strong>，連反爬網站也能讀到標題與摘要。</div>
+        </div>
+      </div>
+      <div class="ch">
+        <div class="ch-num">02</div>
+        <div class="ch-body">
+          <div class="ch-prob">429 限流：AI 用量超標被擋下來</div>
+          <div class="ch-arrow">→</div>
+          <div class="ch-fix">制定 <strong>成本控管與模型替換計畫</strong>，降級或混合模型搭配使用。</div>
+        </div>
+      </div>
+      <div class="ch">
+        <div class="ch-num">03</div>
+        <div class="ch-body">
+          <div class="ch-prob">兩種資安風險：壞指令騙 AI、惡意網址偷打內網</div>
+          <div class="ch-arrow">→</div>
+          <div class="ch-fix"><strong>增加資料安全性</strong>：危險字過濾擋 prompt 攻擊 + 網址黑名單封鎖內網。</div>
+        </div>
+      </div>
+      <div class="ch">
+        <div class="ch-num">04</div>
+        <div class="ch-body">
+          <div class="ch-prob">原本的定時推播在 Vercel 上跑不起來</div>
+          <div class="ch-arrow">→</div>
+          <div class="ch-fix">改用 <strong>Vercel 內建排程</strong>，加密鑰防止被亂呼叫。</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span>What broke and how I fixed it</span>
+      <span>08 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 09 ROADMAP ─────────── -->
+<section class="slide dark" data-label="Roadmap">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>08 · WHAT&apos;S NEXT</div>
+    <h1 class="slide-title">把記憶吐司，烤得更香一點</h1>
+    <div class="roadmap">
+      <div class="rm-col">
+        <div class="rm-tag">NOW</div>
+        <ul>
+          <li>LINE 收藏 + 影像辨識</li>
+          <li>Notion 自動歸檔</li>
+          <li>每日 18:30 工作日誌</li>
+          <li>每日 9:00 學習推播</li>
+        </ul>
+      </div>
+      <div class="rm-col">
+        <div class="rm-tag">NEXT</div>
+        <ul>
+          <li>週回顧自動產報告</li>
+          <li>依分類產生「複習吐司」</li>
+          <li>支援多人 / 朋友共烤</li>
+        </ul>
+      </div>
+    </div>
+    <div class="deck-footer">
+      <span>Roadmap</span>
+      <span>09 / 10</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 10 REFLECTION ─────────── -->
+<section class="slide" data-label="Reflection">
+  <div class="frame">
+    <div class="eyebrow"><span class="dot"></span>09 · 最後想說的</div>
+    <h1 class="slide-title">做完之後，最想分享的兩件事</h1>
+
+    <div class="reflection-grid">
+      <div class="reflect-card bright">
+        <div class="rc-band">01 · 設計師的驚艷</div>
+        <div class="rc-body">
+          <div class="rc-quote">「沒想到完全不打開 Figma，<br>就做完一整個產品。」</div>
+          <p class="rc-text">
+            在這個<strong>人人都是 Product Builder</strong> 的時代，
+            執行已經不是門檻了 —— <strong>idea 才是重點</strong>。
+            <br><br>
+            推薦你也把生活中的小痛點記下來，每一個都值得做做看。
+          </p>
+        </div>
+      </div>
+
+      <div class="reflect-card real">
+        <div class="rc-band">02 · 過程中學到的</div>
+        <div class="rc-body">
+          <div class="rc-quote">「AI 很快，但精修細節，<br>還是要靠自己慢慢磨。」</div>
+          <ul class="rc-bullets">
+            <li><strong>Git 版控變救命稻草</strong> ── AI 是線性的，難同時探索多方向；改壞了還能 rollback。第一次 vibe coding 也順手學會了 git。</li>
+            <li><strong>資安要自己把關</strong> ── 一開始 AI 叫我申金鑰我就直接給，後來才學到 key 不能給 AI；最後請他做 code review 補齊資安漏洞。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="reflect-end">謝謝大家</div>
+
+    <div class="deck-footer">
+      <span>Final Reflection</span>
+      <span>10 / 10</span>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+
+<!-- ─────────── Slide Menu (MENU button + overlay) ─────────── -->
+<button class="deck-menu-trigger" type="button" aria-label="開啟投影片選單" title="選單 (M)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M2 4h12M2 8h12M2 12h12"/>
+  </svg>
+  <span>Menu</span>
+</button>
+
+<div class="deck-menu" hidden aria-hidden="true">
+  <div class="deck-menu-backdrop"></div>
+  <div class="deck-menu-panel" role="dialog" aria-label="投影片選單" aria-modal="true">
+    <div class="deck-menu-header">
+      <div class="deck-menu-title">投影片選單</div>
+      <span class="deck-menu-count">— / —</span>
+      <button class="deck-menu-close" type="button" aria-label="關閉選單">&times;</button>
+    </div>
+    <div class="deck-menu-grid" role="list"></div>
+    <div class="deck-menu-hint">
+      <span><span class="kbd">M</span>開關選單</span>
+      <span><span class="kbd">Esc</span>關閉</span>
+      <span><span class="kbd">&#x2190;</span><span class="kbd">&#x2192;</span>翻頁</span>
+      <span><span class="kbd">R</span>回到第一頁</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────── Draw Tool ─────────── -->
+<canvas id="draw-canvas" aria-hidden="true"></canvas>
+
+<button id="draw-btn" type="button" aria-label="畫筆工具" title="畫筆 (D)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M11 2.5l2.5 2.5L4.5 14H2v-2.5L11 2.5z"/>
+    <path d="M9 4.5l2.5 2.5"/>
+  </svg>
+  <span>Draw</span>
+</button>
+
+<div id="draw-toolbar" aria-label="畫筆工具列" aria-hidden="true">
+  <div class="draw-section-label">筆型</div>
+  <div class="draw-pen-modes">
+    <button class="draw-pen-mode active" data-mode="pen" title="一般畫筆" aria-label="一般畫筆">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 2.5l2.5 2.5L4.5 14H2v-2.5L11 2.5z"/>
+        <path d="M9 4.5l2.5 2.5"/>
+      </svg>
+    </button>
+    <button class="draw-pen-mode" data-mode="highlight" title="螢光筆" aria-label="螢光筆">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="2" width="8" height="5" rx="1.5"/>
+        <path d="M6 7v3l-1.5 4h7L10 10V7"/>
+        <line x1="6" y1="7" x2="10" y2="7"/>
+      </svg>
+    </button>
+  </div>
+  <div class="draw-divider"></div>
+  <div class="draw-section-label">顏色</div>
+  <div class="draw-colors">
+    <button class="draw-color active" data-color="#F04444" style="--c:#F04444" title="紅色" aria-label="紅色"></button>
+    <button class="draw-color" data-color="#FFD600" style="--c:#FFD600" title="黃色" aria-label="黃色"></button>
+    <button class="draw-color" data-color="#4A9EF0" style="--c:#4A9EF0" title="藍色" aria-label="藍色"></button>
+    <button class="draw-color" data-color="#44C97A" style="--c:#44C97A" title="綠色" aria-label="綠色"></button>
+    <button class="draw-color" data-color="#F5F4EF" style="--c:#F5F4EF" title="白色" aria-label="白色"></button>
+    <button class="draw-color" data-color="#111111" style="--c:#111111" title="黑色" aria-label="黑色"></button>
+  </div>
+  <div class="draw-divider"></div>
+  <div class="draw-section-label">粗細</div>
+  <div class="draw-sizes">
+    <button class="draw-size" data-size="3" title="細線" aria-label="細線"><span class="draw-dot" style="width:5px;height:5px"></span></button>
+    <button class="draw-size active" data-size="7" title="中線" aria-label="中線"><span class="draw-dot" style="width:10px;height:10px"></span></button>
+    <button class="draw-size" data-size="16" title="粗線" aria-label="粗線"><span class="draw-dot" style="width:17px;height:17px"></span></button>
+  </div>
+  <div class="draw-divider"></div>
+  <button class="draw-clear" type="button" title="清除畫布" aria-label="清除畫布">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 5h12M5.5 5V3.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V5M6.5 7.5v4M9.5 7.5v4M3 5l.9 8.1a1 1 0 0 0 1 .9h6.2a1 1 0 0 0 1-.9L13 5"/>
+    </svg>
+    <span>清除</span>
+    <span class="draw-clear-key">C</span>
+  </button>
+</div>
+
+<!-- ─────────── PDF Export ─────────── -->
+<button id="pdf-btn" type="button" aria-label="匯出 PDF" title="匯出 PDF (P)">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 2h7l3 3v9H3V2z"/>
+    <path d="M10 2v3h3"/>
+    <path d="M5.5 9.5h5M8 7v5"/>
+  </svg>
+  <span>PDF</span>
+</button>
+
+<div id="pdf-progress" aria-live="polite" aria-atomic="true">
+  <span class="spinner"></span>
+  <span>準備匯出 PDF…</span>
+</div>
+
+</body>
+</html>

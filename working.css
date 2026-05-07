@@ -1,0 +1,1382 @@
+/* ═══════════════════════════════════════════════════════════════
+   working-base.css — ai-scrum-teach 草稿頁基礎樣式
+   複製此檔為 working.css / working-A.css / working-B.css 等使用
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── WIP banner ── */
+.wip-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+  background: #f5a623; color: #000;
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase;
+  text-align: center; padding: 6px 0; pointer-events: none;
+}
+
+/* ── Design tokens — synced with memorytoast.rainiewu.com ── */
+:root {
+  /* Light surfaces — warm breakfast cream */
+  --bg: #faf6f0;          /* hero light cream */
+  --bg-alt: #f5edd8;      /* toasted cream */
+  --bg-card: #ffffff;     /* card surface */
+
+  /* Dark surfaces — coffee gradient (used in .dark slides) */
+  --bg-dark: #1a1410;
+  --bg-deep: #2c2318;
+  --bg-warm: #3d2e1e;
+
+  /* Text */
+  --ink: #1c1917;         /* primary text */
+  --ink-2: #44403c;       /* body copy */
+  --ink-3: #78716c;       /* muted, captions */
+  --ink-on-dark: #faf6f0;
+  --ink-muted-on-dark: rgba(250, 246, 240, 0.7);
+
+  /* Border */
+  --line: #e7d5b0;        /* warm cream border */
+  --line-dark: rgba(212, 160, 86, 0.16);
+
+  /* Accent — toast golden, replacing teal */
+  --accent: #d4a056;      /* toast golden — PRIMARY accent */
+  --accent-ink: #8b6914;  /* deep toast for text on light bg */
+  --accent-soft: #fef3c7; /* butter yellow tint */
+  --honey: #f59e0b;
+  --butter: #fbbf24;
+  --crust: #a0522d;
+
+  /* Typography */
+  --title: 88px;
+  --subtitle: 52px;
+  --body: 36px;
+  --small: 28px;
+  --xs: 24px;
+
+  --px: 120px;
+  --py: 100px;
+  --title-gap: 56px;
+  --item-gap: 32px;
+}
+
+/* ── Base reset ── */
+html, body { margin: 0; padding: 0; background: var(--bg); }
+
+body {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", "Inter", -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  font-feature-settings: "palt" 1;
+}
+
+/* ── Slide shell ── */
+section.slide {
+  background: var(--bg);
+  color: var(--ink);
+  font-size: var(--body);
+  line-height: 1.45;
+  letter-spacing: 0.005em;
+  display: flex;
+  flex-direction: column;
+}
+section.slide.dark {
+  background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-deep) 50%, var(--bg-warm) 100%);
+  color: var(--ink-on-dark);
+}
+section.slide.alt  { background: var(--bg-alt); }
+
+/* ── Frame ── */
+.frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--py) var(--px);
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: var(--xs);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 28px;
+}
+.eyebrow .dot {
+  display: inline-block; width: 10px; height: 10px; border-radius: 999px;
+  background: var(--accent); margin-right: 14px; vertical-align: middle;
+  transform: translateY(-2px);
+}
+
+/* ── Titles ── */
+h1.slide-title {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: var(--title);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--title-gap) 0;
+  text-wrap: balance;
+}
+h2.slide-subtitle {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: var(--subtitle);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--title-gap) 0;
+}
+
+/* ── Body text ── */
+.body-text {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: var(--body);
+  color: var(--ink-2);
+  line-height: 1.5;
+  max-width: 1400px;
+}
+.body-text p + p { margin-top: var(--item-gap); }
+
+/* ── ul.clean — numbered list ── */
+ul.clean {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; flex-direction: column; gap: var(--item-gap);
+  font-size: var(--body); color: var(--ink-2);
+}
+ul.clean li { display: flex; gap: 28px; align-items: baseline; }
+ul.clean li .num {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: var(--small); color: var(--ink-3);
+  min-width: 58px; letter-spacing: 0.06em;
+}
+ul.clean li .t { flex: 1; color: var(--ink); }
+ul.clean li .t .sub {
+  display: block; color: var(--ink-3);
+  font-size: var(--small); margin-top: 6px;
+}
+
+/* ── Deck footer ── */
+.deck-footer {
+  position: absolute;
+  left: var(--px); right: var(--px); bottom: 48px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 24px; color: var(--ink-3);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.dark .deck-footer { color: rgba(250, 246, 240, 0.45); }
+
+/* ── Cover — light cream bg, dark text ── */
+.cover {
+  background: linear-gradient(180deg, #faf6f0 0%, #f5edd8 100%);
+  color: var(--ink);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.cover-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+  max-width: 1300px;
+  padding: 0 var(--px);
+}
+.cover-badge {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 1px solid var(--accent);
+  background: rgba(212, 160, 86, 0.18);
+  color: var(--accent-ink);
+  border-radius: 999px;
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.cover-h1 {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 168px;
+  font-weight: 900;
+  color: var(--ink);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  text-wrap: balance;
+}
+.cover-toast {
+  font-size: 110px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 22px rgba(139, 105, 20, 0.28));
+}
+.cover-tag {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 30px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  font-weight: 400;
+  margin: 0;
+}
+.cover-cta {
+  margin-top: 16px;
+  background: linear-gradient(135deg, #d4a056 0%, #e3b274 60%, #d4a056 100%);
+  color: #1c1917;
+  border-radius: 999px;
+  padding: 22px 52px;
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 8px 28px rgba(212, 160, 86, 0.28),
+              0 0 0 1px rgba(245, 222, 179, 0.4) inset;
+}
+.cover-cta .cta-arrow {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  background: var(--bg-alt); padding: var(--py) var(--px);
+  display: flex; flex-direction: column; justify-content: center; gap: 32px;
+}
+.section-divider .part {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: var(--small); letter-spacing: 0.24em;
+  text-transform: uppercase; color: var(--accent-ink);
+}
+.section-divider .part .line {
+  display: inline-block; width: 80px; height: 1px; background: var(--accent-ink);
+  vertical-align: middle; margin-right: 24px; transform: translateY(-4px);
+}
+.section-divider h1 {
+  font-size: 148px; line-height: 1.02; letter-spacing: -0.035em;
+  font-weight: 700; margin: 0; text-wrap: balance; max-width: 1500px;
+}
+.section-divider .topics {
+  margin-top: 48px; display: flex; gap: 64px;
+  font-size: var(--small); color: var(--ink-3);
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif; letter-spacing: 0.08em;
+}
+.section-divider .topics .n {
+  color: var(--ink); margin-right: 14px; font-weight: 500;
+}
+
+/* ── Placeholder ── */
+.placeholder {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  border: 1px dashed var(--line); border-radius: 4px;
+  background: repeating-linear-gradient(
+    135deg, transparent 0 18px, rgba(0,0,0,0.025) 18px 19px
+  );
+  color: var(--ink-3);
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: var(--small); letter-spacing: 0.06em;
+  min-height: 420px; text-align: center; padding: 40px;
+}
+.placeholder .tag {
+  display: inline-block; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 4px;
+  background: #fff; margin-bottom: 14px; font-size: 24px;
+}
+.placeholder .hint {
+  display: block; font-size: 26px; color: var(--ink-3);
+  margin-top: 14px; line-height: 1.5;
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif; letter-spacing: 0;
+}
+
+/* ── End card ── */
+.end {
+  background: #0e0e0c; color: #f5f4ef; padding: var(--py) var(--px);
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.end h1 {
+  font-size: 172px; font-weight: 700;
+  letter-spacing: -0.035em; line-height: 1; margin: 0;
+}
+.end .line {
+  width: 120px; height: 2px; background: var(--accent); margin-bottom: 48px;
+}
+.end .meta {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: var(--small); letter-spacing: 0.16em;
+  text-transform: uppercase; color: rgba(245, 244, 239, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Scoped styles for draft slides — append below this line
+   Format: /* ── Slide: data-label ── *\/
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════════
+   記憶吐司 · Memory Toast — scoped slide styles
+   ═══════════════════════════════════════════════════════════════ */
+
+/* (Cover styles handled by global .cover / .cover-* in base layer) */
+
+/* ── Slide: Pain ── */
+section[data-label="Pain"] .pain-lead {
+  margin-bottom: 64px;
+  max-width: 1500px;
+}
+section[data-label="Pain"] .pain-lead .stat {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  letter-spacing: -0.01em;
+  margin-right: 4px;
+  display: inline-block;
+  vertical-align: -8px;
+}
+section[data-label="Pain"] .pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+}
+section[data-label="Pain"] .pain {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+section[data-label="Pain"] .pain .num {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+section[data-label="Pain"] .pain .t {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+section[data-label="Pain"] .pain .d {
+  font-size: 26px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* ── Slide: Idea ── */
+section[data-label="Idea"] .quote-line {
+  font-size: 52px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  max-width: 1500px;
+  margin-bottom: 72px;
+  text-wrap: balance;
+}
+section[data-label="Idea"] .quote-line em {
+  font-style: normal;
+  color: var(--accent-ink);
+  border-bottom: 3px solid color-mix(in oklch, var(--accent) 50%, transparent);
+  padding-bottom: 2px;
+}
+section[data-label="Idea"] .steps {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+}
+section[data-label="Idea"] .step {
+  flex: 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+section[data-label="Idea"] .step-n {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+section[data-label="Idea"] .step-t {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+section[data-label="Idea"] .step-d {
+  font-size: 24px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-top: 6px;
+}
+section[data-label="Idea"] .step-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  color: var(--ink-3);
+  font-weight: 300;
+  width: 40px;
+}
+
+/* ── Slide: In Action ── */
+section[data-label="In Action"] .action-wrap {
+  display: grid;
+  grid-template-columns: 720px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+section[data-label="In Action"] .phone {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+section[data-label="In Action"] .phone-bar {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  padding: 18px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+section[data-label="In Action"] .phone-body {
+  padding: 32px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+section[data-label="In Action"] .bub {
+  border-radius: 14px;
+  padding: 18px 24px;
+  font-size: 24px;
+  line-height: 1.5;
+}
+section[data-label="In Action"] .bub.user {
+  align-self: flex-end;
+  max-width: 80%;
+  background: var(--bg-alt);
+  color: var(--ink);
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--line);
+}
+section[data-label="In Action"] .bub.bot {
+  align-self: flex-start;
+  max-width: 92%;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #fde8b8 100%);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 26px;
+}
+section[data-label="In Action"] .bub.bot .bot-head {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+section[data-label="In Action"] .bub.bot .bot-line {
+  font-size: 24px;
+  color: var(--ink);
+  line-height: 1.5;
+  display: flex;
+  gap: 16px;
+}
+section[data-label="In Action"] .bub.bot .bot-line .k {
+  color: var(--ink-3);
+  flex-shrink: 0;
+  width: 56px;
+}
+section[data-label="In Action"] .bub.bot .bot-task {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--crust);
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+section[data-label="In Action"] .bub.bot .task-tag {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--accent-ink);
+  font-weight: 500;
+}
+section[data-label="In Action"] .action-list {
+  margin-top: 8px;
+}
+
+/* ── Slide: Features ── */
+section[data-label="Features"] .features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  flex: 1;
+  align-items: stretch;
+}
+section[data-label="Features"] .feat {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 44px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+section[data-label="Features"] .feat.current {
+  border-color: var(--accent-ink);
+  box-shadow: 0 0 0 1px var(--accent-ink) inset;
+}
+section[data-label="Features"] .feat-tag {
+  font-size: 84px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--accent-ink);
+  margin-bottom: 4px;
+}
+section[data-label="Features"] .feat-sub {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+  text-transform: uppercase;
+}
+section[data-label="Features"] .feat-name {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin-top: 10px;
+}
+section[data-label="Features"] .feat-divider {
+  width: 64px;
+  height: 2px;
+  background: var(--accent-ink);
+  margin: 4px 0 8px;
+}
+section[data-label="Features"] .feat-d {
+  font-size: 24px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+/* ── Slide: Architecture ── */
+section[data-label="Architecture"] .layers {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin-top: 16px;
+}
+section[data-label="Architecture"] .layer {
+  flex: 1;
+  background: rgba(212, 160, 86, 0.06);
+  border: 1px solid rgba(212, 160, 86, 0.22);
+  border-radius: 10px;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section[data-label="Architecture"] .layer-tag {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 600;
+}
+section[data-label="Architecture"] .layer-num {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  color: rgba(212, 160, 86, 0.45);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+section[data-label="Architecture"] .layer-name {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-on-dark);
+}
+section[data-label="Architecture"] .layer-d {
+  font-size: 22px;
+  color: rgba(250, 246, 240, 0.72);
+  line-height: 1.55;
+  margin-top: 4px;
+}
+section[data-label="Architecture"] .layer-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  color: var(--accent);
+  font-weight: 300;
+  width: 24px;
+  flex-shrink: 0;
+}
+section[data-label="Architecture"] .infra {
+  margin-top: 36px;
+  padding: 24px 32px;
+  background: rgba(212, 160, 86, 0.10);
+  border: 1px solid rgba(212, 160, 86, 0.25);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+section[data-label="Architecture"] .infra-tag {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+section[data-label="Architecture"] .infra-list {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 24px;
+  color: rgba(250, 246, 240, 0.85);
+  letter-spacing: 0.04em;
+}
+
+/* ── Slide: Tech Choices ── */
+section[data-label="Tech Choices"] .choices {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+section[data-label="Tech Choices"] .choice-row {
+  display: grid;
+  grid-template-columns: 320px 1fr 1fr;
+  gap: 40px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--line);
+  font-size: 26px;
+  line-height: 1.45;
+  align-items: center;
+}
+section[data-label="Tech Choices"] .choice-row.head {
+  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-warm) 100%);
+  color: var(--accent);
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 18px 28px;
+}
+section[data-label="Tech Choices"] .choice-row.alt-row {
+  background: var(--bg-alt);
+}
+section[data-label="Tech Choices"] .c-tool {
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+section[data-label="Tech Choices"] .choice-row:not(.head) .c-tool {
+  font-size: 28px;
+}
+section[data-label="Tech Choices"] .c-why {
+  color: var(--ink);
+}
+section[data-label="Tech Choices"] .c-pain {
+  color: var(--ink-2);
+  font-style: italic;
+}
+section[data-label="Tech Choices"] .choice-row.head .c-tool,
+section[data-label="Tech Choices"] .choice-row.head .c-why,
+section[data-label="Tech Choices"] .choice-row.head .c-pain {
+  color: var(--accent);
+  font-style: normal;
+}
+
+/* ── Slide: AI Pipeline ── */
+section[data-label="AI Pipeline"] .pipe-wrap {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+section[data-label="AI Pipeline"] .pipe-list {
+  font-size: 32px;
+}
+section[data-label="AI Pipeline"] .pipe-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+section[data-label="AI Pipeline"] .callout-card {
+  border-radius: 10px;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+section[data-label="AI Pipeline"] .callout-card.primary {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #fde8b8 100%);
+  border: 1px solid var(--accent);
+}
+section[data-label="AI Pipeline"] .callout-card.dark-card {
+  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-warm) 100%);
+  color: var(--ink-on-dark);
+  border: 1px solid rgba(212, 160, 86, 0.30);
+}
+section[data-label="AI Pipeline"] .cc-tag {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  font-weight: 500;
+}
+section[data-label="AI Pipeline"] .callout-card.primary .cc-tag {
+  color: var(--accent-ink);
+}
+section[data-label="AI Pipeline"] .callout-card.dark-card .cc-tag {
+  color: var(--accent);
+}
+section[data-label="AI Pipeline"] .cc-body {
+  font-size: 26px;
+  line-height: 1.55;
+}
+section[data-label="AI Pipeline"] .callout-card.primary .cc-body {
+  color: var(--ink);
+}
+section[data-label="AI Pipeline"] .callout-card.dark-card .cc-body {
+  color: rgba(250, 246, 240, 0.88);
+}
+
+/* ── Slide: Roadmap ── */
+section[data-label="Roadmap"] .roadmap {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  margin-top: 8px;
+}
+section[data-label="Roadmap"] .rm-col {
+  background: rgba(212, 160, 86, 0.06);
+  border: 1px solid rgba(212, 160, 86, 0.22);
+  border-radius: 10px;
+  padding: 36px 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+section[data-label="Roadmap"] .rm-tag {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.20em;
+  color: var(--accent);
+  font-weight: 600;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(212, 160, 86, 0.25);
+}
+section[data-label="Roadmap"] .rm-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+section[data-label="Roadmap"] .rm-col li {
+  font-size: 26px;
+  color: rgba(250, 246, 240, 0.92);
+  line-height: 1.5;
+  padding-left: 22px;
+  position: relative;
+}
+section[data-label="Roadmap"] .rm-col li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+section[data-label="Roadmap"] .end-line {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+section[data-label="Roadmap"] .end-line .line {
+  width: 100px;
+  height: 2px;
+  background: var(--accent);
+}
+section[data-label="Roadmap"] .end-line .end-text {
+  font-size: 36px;
+  font-weight: 500;
+  color: var(--ink-on-dark);
+  letter-spacing: -0.005em;
+  font-style: italic;
+}
+
+/* ── Slide: Origin ── */
+section[data-label="Origin"] .origin-wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  flex: 1;
+}
+section[data-label="Origin"] .origin-quote {
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+section[data-label="Origin"] .origin-quote em {
+  font-style: normal;
+  color: var(--accent-ink);
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 2px;
+}
+section[data-label="Origin"] .origin-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: stretch;
+}
+section[data-label="Origin"] .origin-stack .src {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 12px 20px 12px 12px;
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 500;
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+section[data-label="Origin"] .src-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+section[data-label="Origin"] .src-logo.threads {
+  background: #000;
+  padding: 0;
+}
+section[data-label="Origin"] .src-logo.threads img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+section[data-label="Origin"] .src-logo.instagram {
+  background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+section[data-label="Origin"] .src-logo.instagram svg {
+  width: 30px;
+  height: 30px;
+}
+section[data-label="Origin"] .src-logo.red {
+  background: #ff2442;
+}
+section[data-label="Origin"] .src-logo.red .logo-cn {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", "PingFang SC", sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  color: #fff;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+section[data-label="Origin"] .src-logo.line {
+  background: #00b900;
+}
+section[data-label="Origin"] .src-logo.line .line-bubble {
+  border: 1.6px solid #fff;
+  border-radius: 9px;
+  padding: 3px 7px 2px;
+  font-family: "Inter", "Helvetica Neue", sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+/* (Medium logo removed) */
+section[data-label="Origin"] .origin-stack .arrow-down {
+  font-size: 36px;
+  color: var(--accent-ink);
+  text-align: center;
+  margin: 4px 0;
+  font-weight: 300;
+}
+section[data-label="Origin"] .origin-stack .dest {
+  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-warm) 100%);
+  color: var(--accent);
+  border-radius: 12px;
+  padding: 22px 28px;
+  font-size: 28px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ── Slide: Solution — real screenshots + step strip ── */
+section[data-label="Solution"] .flow-demo {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr 50px 1.5fr;
+  gap: 20px;
+  align-items: center;
+  justify-items: center;
+  flex: 1;
+}
+section[data-label="Solution"] .ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+section[data-label="Solution"] .ph-cap {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.005em;
+  text-align: center;
+  line-height: 1.4;
+}
+section[data-label="Solution"] .ph-shot {
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+section[data-label="Solution"] .ph-shot.portrait {
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.20);
+  max-height: 520px;
+}
+section[data-label="Solution"] .ph-shot.landscape {
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.18);
+  max-height: 440px;
+  width: 100%;
+}
+section[data-label="Solution"] .ph-shot.portrait img {
+  max-height: 520px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+section[data-label="Solution"] .ph-shot.landscape img {
+  width: 100%;
+  height: auto;
+  max-height: 440px;
+  display: block;
+  object-fit: contain;
+}
+section[data-label="Solution"] .flow-arrow {
+  font-size: 56px;
+  color: var(--accent);
+  font-weight: 300;
+  text-align: center;
+}
+
+/* ── Slide: Worklog (reuse Solution layout for the 3-panel flow) ── */
+section[data-label="Worklog"] .flow-demo {
+  display: grid;
+  grid-template-columns: 1fr 50px 1fr 50px 1.5fr;
+  gap: 20px;
+  align-items: center;
+  justify-items: center;
+  flex: 1;
+}
+section[data-label="Worklog"] .ph {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+}
+section[data-label="Worklog"] .ph-cap {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  letter-spacing: 0.005em;
+  text-align: center;
+  line-height: 1.4;
+}
+section[data-label="Worklog"] .ph-shot {
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+section[data-label="Worklog"] .ph-shot.portrait {
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.20);
+  max-height: 520px;
+  background: #fff;
+}
+section[data-label="Worklog"] .ph-shot.landscape {
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(28, 25, 23, 0.18);
+  max-height: 440px;
+}
+section[data-label="Worklog"] .ph-shot.landscape img {
+  border-radius: 14px;
+}
+section[data-label="Worklog"] .ph-shot.portrait img {
+  max-height: 520px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+section[data-label="Worklog"] .ph-shot.landscape img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 440px;
+  display: block;
+}
+section[data-label="Worklog"] .flow-arrow {
+  font-size: 56px;
+  color: var(--accent);
+  font-weight: 300;
+  text-align: center;
+}
+
+/* iOS-lock-screen-style notification mock for step ① */
+section[data-label="Worklog"] .ph-shot.notif-mock {
+  background: linear-gradient(180deg, #1a1410 0%, #2c2218 60%, #3d2e1e 100%);
+  height: 520px;
+  width: 270px;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 50px 22px 22px;
+  box-sizing: border-box;
+  position: relative;
+}
+section[data-label="Worklog"] .ph-shot.notif-mock::before {
+  content: "";
+  position: absolute;
+  top: 18px; left: 50%;
+  transform: translateX(-50%);
+  width: 86px; height: 22px;
+  background: #000;
+  border-radius: 999px;
+}
+section[data-label="Worklog"] .lock-time {
+  font-family: -apple-system, "Helvetica Neue", "Inter", sans-serif;
+  font-weight: 200;
+  font-size: 76px;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-top: 24px;
+}
+section[data-label="Worklog"] .lock-date {
+  font-family: -apple-system, "Helvetica Neue", "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 6px;
+  margin-bottom: 30px;
+  letter-spacing: 0.01em;
+}
+section[data-label="Worklog"] .notif-card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px;
+  padding: 12px 14px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+section[data-label="Worklog"] .notif-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+section[data-label="Worklog"] .notif-av {
+  width: 26px; height: 26px;
+  border-radius: 7px;
+  background: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+}
+section[data-label="Worklog"] .notif-meta {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+section[data-label="Worklog"] .notif-app {
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+section[data-label="Worklog"] .notif-time {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+}
+section[data-label="Worklog"] .notif-bold {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+section[data-label="Worklog"] .notif-text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* 3 horizontal steps */
+section[data-label="Solution"] .flow-steps {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr 40px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+section[data-label="Solution"] .fstep {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+section[data-label="Solution"] .fstep-n {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  letter-spacing: 0.02em;
+}
+section[data-label="Solution"] .fstep-t {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+section[data-label="Solution"] .fstep-d {
+  font-size: 16px;
+  color: var(--ink-2);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+section[data-label="Solution"] .fstep-arrow {
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 300;
+  text-align: center;
+}
+
+/* ── Slide: Challenges ── */
+section[data-label="Challenges"] .challenges {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+section[data-label="Challenges"] .ch {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 28px;
+  align-items: stretch;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px 28px;
+}
+section[data-label="Challenges"] .ch-num {
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+section[data-label="Challenges"] .ch-body {
+  display: grid;
+  grid-template-columns: 1.1fr 40px 1.4fr;
+  gap: 24px;
+  align-items: center;
+}
+section[data-label="Challenges"] .ch-prob {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+section[data-label="Challenges"] .ch-arrow {
+  font-size: 32px;
+  color: var(--accent);
+  font-weight: 300;
+  text-align: center;
+}
+section[data-label="Challenges"] .ch-fix {
+  font-size: 24px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+section[data-label="Challenges"] .ch-fix strong {
+  color: var(--accent-ink);
+  font-weight: 600;
+  background: var(--accent-soft);
+  padding: 1px 8px;
+  border-radius: 4px;
+}
+
+/* ── Slide: Reflection ── */
+section[data-label="Reflection"] .reflection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  flex: 1;
+  align-items: stretch;
+}
+section[data-label="Reflection"] .reflect-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+}
+section[data-label="Reflection"] .rc-band {
+  padding: 18px 32px;
+  font-family: "JetBrains Mono", "Chiron GoRound TC", "Noto Sans TC", ui-monospace, sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+section[data-label="Reflection"] .reflect-card.bright .rc-band {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--honey) 100%);
+  color: #fff;
+}
+section[data-label="Reflection"] .reflect-card.real .rc-band {
+  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-warm) 100%);
+  color: var(--accent);
+}
+section[data-label="Reflection"] .rc-body {
+  padding: 36px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  flex: 1;
+}
+section[data-label="Reflection"] .rc-quote {
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+section[data-label="Reflection"] .reflect-card.bright .rc-quote {
+  color: var(--accent-ink);
+}
+section[data-label="Reflection"] .reflect-card.real .rc-quote {
+  color: var(--ink);
+}
+section[data-label="Reflection"] .rc-text {
+  font-size: 22px;
+  color: var(--ink-2);
+  line-height: 1.65;
+  margin: 0;
+}
+section[data-label="Reflection"] .rc-text strong {
+  color: var(--accent-ink);
+  font-weight: 700;
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+section[data-label="Reflection"] .rc-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 20px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+section[data-label="Reflection"] .rc-bullets li {
+  position: relative;
+  padding-left: 28px;
+}
+section[data-label="Reflection"] .rc-bullets li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 20px;
+  top: -2px;
+  font-weight: 700;
+}
+section[data-label="Reflection"] .rc-bullets li strong {
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+section[data-label="Reflection"] .reflect-end {
+  margin-top: 36px;
+  font-family: "Chiron GoRound TC", "Noto Sans TC", sans-serif;
+  font-size: 26px;
+  color: var(--ink-2);
+  font-style: italic;
+  text-align: center;
+  letter-spacing: 0.005em;
+}
